@@ -1,0 +1,24 @@
+{% extends 'colecao/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4 mb-3">
+    {% if lp.capa %}
+      <img src="{{ lp.capa.url }}" class="img-fluid rounded" alt="{{ lp.titulo }}">
+    {% else %}
+      <img src="https://via.placeholder.com/400x600?text=LP" class="img-fluid rounded" alt="{{ lp.titulo }}">
+    {% endif %}
+  </div>
+  <div class="col-md-8">
+    <h2>{{ lp.artista }} - {{ lp.titulo }}</h2>
+    <p class="text-muted">
+      {% if lp.genero %}{{ lp.genero }}{% endif %}
+      {% if lp.ano %} • {{ lp.ano }}{% endif %}
+    </p>
+    {% if lp.observacoes %}
+      <h5>Observações</h5>
+      <p>{{ lp.observacoes }}</p>
+    {% endif %}
+    <a href="{% url 'lista_lps' %}" class="btn btn-outline-light mt-3">Voltar para LPs</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'colecao/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Jogos de Video-Game</h2>
+  <form method="get" class="d-flex" role="search">
+    <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm me-2"
+           placeholder="Buscar por título, plataforma, gênero...">
+    <button class="btn btn-sm btn-outline-light" type="submit">Buscar</button>
+  </form>
+</div>
+
+<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
+  {% for jogo in jogos %}
+  <div class="col">
+    <a href="{% url 'detalhe_jogo' jogo.pk %}" class="text-decoration-none text-white">
+      <div class="card card-colecao h-100">
+        {% if jogo.capa %}
+          <img src="{{ jogo.capa.url }}" class="card-img-top" alt="{{ jogo.titulo }}">
+        {% else %}
+          <img src="https://via.placeholder.com/300x450?text=Jogo" class="card-img-top" alt="{{ jogo.titulo }}">
+        {% endif %}
+        <div class="card-body p-2">
+          <h6 class="card-title mb-1">{{ jogo.titulo }}</h6>
+          <small class="text-muted d-block">{{ jogo.plataforma }}</small>
+          <small class="text-muted">
+            {% if jogo.genero %}{{ jogo.genero }}{% endif %}
+            {% if jogo.ano %} • {{ jogo.ano }}{% endif %}
+            {% if jogo.finalizado %} • Finalizado{% endif %}
+          </small>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% empty %}
+  <p>Ne

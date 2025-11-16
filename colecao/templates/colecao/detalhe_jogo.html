@@ -1,0 +1,22 @@
+{% extends 'colecao/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4 mb-3">
+    {% if jogo.capa %}
+      <img src="{{ jogo.capa.url }}" class="img-fluid rounded" alt="{{ jogo.titulo }}">
+    {% else %}
+      <img src="https://via.placeholder.com/400x600?text=Jogo" class="img-fluid rounded" alt="{{ jogo.titulo }}">
+    {% endif %}
+  </div>
+  <div class="col-md-8">
+    <h2>{{ jogo.titulo }}</h2>
+    <p class="text-muted">
+      {{ jogo.plataforma }}
+      {% if jogo.genero %} • {{ jogo.genero }}{% endif %}
+      {% if jogo.ano %} • {{ jogo.ano }}{% endif %}
+      {% if jogo.finalizado %} • Finalizado{% endif %}
+    </p>
+    <a href="{% url 'lista_jogos' %}" class="btn btn-outline-light mt-3">Voltar para jogos</a>
+  </div>
+</div>
+{% endblock %}

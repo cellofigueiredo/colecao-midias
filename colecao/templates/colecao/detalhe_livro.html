@@ -1,0 +1,22 @@
+{% extends 'colecao/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4 mb-3">
+    {% if livro.capa %}
+      <img src="{{ livro.capa.url }}" class="img-fluid rounded" alt="{{ livro.titulo }}">
+    {% else %}
+      <img src="https://via.placeholder.com/400x600?text=Livro" class="img-fluid rounded" alt="{{ livro.titulo }}">
+    {% endif %}
+  </div>
+  <div class="col-md-8">
+    <h2>{{ livro.titulo }}</h2>
+    <p class="text-muted">
+      {{ livro.autor }}
+      {% if livro.genero %} • {{ livro.genero }}{% endif %}
+      {% if livro.ano %} • {{ livro.ano }}{% endif %}
+      {% if livro.lido %} • Lido{% endif %}
+    </p>
+    <a href="{% url 'lista_livros' %}" class="btn btn-outline-light mt-3">Voltar para livros</a>
+  </div>
+</div>
+{% endblock %}

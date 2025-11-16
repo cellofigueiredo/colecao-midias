@@ -1,0 +1,174 @@
+{% extends 'colecao/base.html' %}
+{% block content %}
+
+<h1 class="mb-4">Coleções do Cortez</h1>
+
+{# ---- CONTADORES ---- #}
+<div class="row stats-row">
+  <div class="col-md-4 mb-3">
+    <div class="stat-card">
+      <div class="stat-label">LPs cadastrados</div>
+      <div class="stat-value">{{ total_lps }}</div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="stat-card">
+      <div class="stat-label">Livros cadastrados</div>
+      <div class="stat-value">{{ total_livros }}</div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="stat-card">
+      <div class="stat-label">Jogos cadastrados</div>
+      <div class="stat-value">{{ total_jogos }}</div>
+    </div>
+  </div>
+</div>
+
+{# ----- CARROSSEL DE LPS ----- #}
+{% if lps %}
+  <div class="section-header">
+    <h3>LPs</h3>
+    <a href="{% url 'lista_lps' %}" class="more-link">Ver todos</a>
+  </div>
+
+  <div class="position-relative mb-4">
+    <button class="carousel-btn"
+            onclick="scrollCarousel('row-lps', -300)"
+            style="left:-10px; position:absolute; top:45%;">‹</button>
+
+    <div class="carousel-row" id="row-lps">
+      {% for lp in lps %}
+        <div class="carousel-item-card">
+          <a href="{% url 'detalhe_lp' lp.pk %}" class="text-decoration-none text-white">
+            <div class="card card-colecao">
+              {% if lp.capa %}
+                <img src="{{ lp.capa.url }}" alt="{{ lp.titulo }}">
+              {% else %}
+                <img src="https://via.placeholder.com/300x450?text=LP" alt="{{ lp.titulo }}">
+              {% endif %}
+              <div class="card-body p-2">
+                <h6 class="card-title mb-1 text-truncate">
+                  {{ lp.artista }} - {{ lp.titulo }}
+                </h6>
+                <small class="d-block text-truncate">
+                  {% if lp.genero %}{{ lp.genero }}{% endif %}
+                  {% if lp.ano %} • {{ lp.ano }}{% endif %}
+                </small>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
+    <button class="carousel-btn"
+            onclick="scrollCarousel('row-lps', 300)"
+            style="right:-10px; position:absolute; top:45%;">›</button>
+  </div>
+{% endif %}
+
+{# ----- CARROSSEL DE LIVROS ----- #}
+{% if livros %}
+  <div class="section-header">
+    <h3>Livros</h3>
+    <a href="{% url 'lista_livros' %}" class="more-link">Ver todos</a>
+  </div>
+
+  <div class="position-relative mb-4">
+    <button class="carousel-btn"
+            onclick="scrollCarousel('row-livros', -300)"
+            style="left:-10px; position:absolute; top:45%;">‹</button>
+
+    <div class="carousel-row" id="row-livros">
+      {% for livro in livros %}
+        <div class="carousel-item-card">
+          <a href="{% url 'detalhe_livro' livro.pk %}" class="text-decoration-none text-white">
+            <div class="card card-colecao">
+              {% if livro.capa %}
+                <img src="{{ livro.capa.url }}" alt="{{ livro.titulo }}">
+              {% else %}
+                <img src="https://via.placeholder.com/300x450?text=Livro" alt="{{ livro.titulo }}">
+              {% endif %}
+              <div class="card-body p-2">
+                <h6 class="card-title mb-1 text-truncate">
+                  {{ livro.titulo }}
+                </h6>
+                <small class="d-block text-truncate">
+                  {{ livro.autor }}
+                </small>
+                <small class="d-block text-truncate">
+                  {% if livro.genero %}{{ livro.genero }}{% endif %}
+                  {% if livro.ano %} • {{ livro.ano }}{% endif %}
+                  {% if livro.lido %} • Lido{% endif %}
+                </small>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
+    <button class="carousel-btn"
+            onclick="scrollCarousel('row-livros', 300)"
+            style="right:-10px; position:absolute; top:45%;">›</button>
+  </div>
+{% endif %}
+
+{# ----- CARROSSEL DE JOGOS ----- #}
+{% if jogos %}
+  <div class="section-header">
+    <h3>Jogos</h3>
+    <a href="{% url 'lista_jogos' %}" class="more-link">Ver todos</a>
+  </div>
+
+  <div class="position-relative mb-4">
+    <button class="carousel-btn"
+            onclick="scrollCarousel('row-jogos', -300)"
+            style="left:-10px; position:absolute; top:45%;">‹</button>
+
+    <div class="carousel-row" id="row-jogos">
+      {% for jogo in jogos %}
+        <div class="carousel-item-card">
+          <a href="{% url 'detalhe_jogo' jogo.pk %}" class="text-decoration-none text-white">
+            <div class="card card-colecao">
+              {% if jogo.capa %}
+                <img src="{{ jogo.capa.url }}" alt="{{ jogo.titulo }}">
+              {% else %}
+                <img src="https://via.placeholder.com/300x450?text=Jogo" alt="{{ jogo.titulo }}">
+              {% endif %}
+              <div class="card-body p-2">
+                <h6 class="card-title mb-1 text-truncate">
+                  {{ jogo.titulo }}
+                </h6>
+                <small class="d-block text-truncate">
+                  {{ jogo.plataforma }}
+                </small>
+                <small class="d-block text-truncate">
+                  {% if jogo.genero %}{{ jogo.genero }}{% endif %}
+                  {% if jogo.ano %} • {{ jogo.ano }}{% endif %}
+                  {% if jogo.finalizado %} • Finalizado{% endif %}
+                </small>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
+    <button class="carousel-btn"
+            onclick="scrollCarousel('row-jogos', 300)"
+            style="right:-10px; position:absolute; top:45%;">›</button>
+  </div>
+{% endif %}
+
+<script>
+  function scrollCarousel(id, offset) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollBy({ left: offset, behavior: 'smooth' });
+    }
+  }
+</script>
+
+{% endblock %}
